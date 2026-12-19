@@ -1,20 +1,25 @@
-# Blinkit - Quick-Commerce Delivery SLA Diagnostic
+Blinkit
+# 🛵 Blinkit - Quick-Commerce Delivery SLA Diagnostic
 
-## Project Overview
+Project Overview
+## 📌 Project Overview
 
 This project analyses delivery performance using a synthetic quick-commerce dataset. It identifies delivery SLA bottlenecks across cities, clusters, dayparts and product categories.
 
 **Important:** This is an academic project using synthetic data. It does not represent actual Blinkit operational performance.
 
-## Business Objective
+Business Objective
+## 🎯 Business Objective
 
 Measure the percentage of delivered orders completed within 10 minutes and identify areas requiring operational investigation.
 
 Target SLA: 90%.
 
-# PART A - DATA PREPARATION AND KPI DEFINITION
+PART A
+# 🧹 PART A - DATA PREPARATION AND KPI DEFINITION
 
-## A1 - Data Cleaning and Reconciliation
+A1
+## 🧹 A1 - Data Cleaning and Reconciliation
 
 Data cleaning was performed using Python and Pandas.
 
@@ -34,7 +39,8 @@ Cleaning steps:
 
 The cleaned file is `orders_clean.csv`.
 
-## A2 - SLA Compliance KPI Card
+A2
+## 🎯 A2 - SLA Compliance KPI Card
 
 | Field | Definition |
 |---|---|
@@ -60,7 +66,8 @@ The published rule is delivery_minutes <= 10 because an order completed in exact
 
 The gap from target is 5.74 percentage points.
 
-## A3 - SQL and Pandas Validation
+A3
+## 🗄️ A3 - SQL and Pandas Validation
 
 SQL analysis was performed using SQLite.
 
@@ -93,7 +100,8 @@ Weekly compliance:
 
 SQL and Pandas were used to reproduce the overall and city-level results. Both methods agree.
 
-## A4 - Stakeholder Analysis
+A4
+## 👥 A4 - Stakeholder Analysis
 
 | Stakeholder | Interest | Influence | Action |
 |---|---|---|---|
@@ -109,9 +117,11 @@ SQL and Pandas were used to reproduce the overall and city-level results. Both m
 
 **Build:** An interactive SLA dashboard with city, cluster, time and category analysis.
 
-# PART B - BOTTLENECK ANALYSIS
+PART B
+# 📊 PART B - BOTTLENECK ANALYSIS
 
-## B1 - Daypart Analysis
+B1
+## ⏱️ B1 - Daypart Analysis
 
 | Daypart | Orders | Late Orders | Compliance |
 |---|---:|---:|---:|
@@ -123,7 +133,8 @@ SQL and Pandas were used to reproduce the overall and city-level results. Both m
 
 Evening is the weakest daypart, with compliance of 70.26%, while all other dayparts are above 92%.
 
-## B2 - Cluster Analysis
+B2
+## 🏪 B2 - Cluster Analysis
 
 Clusters are ranked by late-delivery rate within each city, from worst to best.
 
@@ -140,7 +151,8 @@ Clusters are ranked by late-delivery rate within each city, from worst to best.
 
 Bengaluru Whitefield is the weakest cluster at 74.46% compliance. Rankings are within each city, so a rank of 1 in Mumbai is not directly equivalent to a rank of 1 in Bengaluru.
 
-## B3 - Category Analysis
+B3
+## 📦 B3 - Category Analysis
 
 | Category | Orders | On-Time Orders | Compliance |
 |---|---:|---:|---:|
@@ -161,7 +173,8 @@ Additional investigation:
 
 The weak category pattern remains, especially for Fruits & Vegetables in Mumbai and both categories during Evening.
 
-## B4 - Excess Late Orders
+B4
+## 🔍 B4 - Excess Late Orders
 
 Overall late-delivery rate: 15.74%.
 
@@ -181,7 +194,8 @@ Patterns and hypotheses:
 
 These are hypotheses, not proven causes.
 
-## B5 - Confidence Interval Evidence
+B5
+## 📐 B5 - Confidence Interval Evidence
 
 A 95% confidence interval was calculated for differences in mean delivery minutes using:
 
@@ -199,9 +213,11 @@ CI = Mean difference ± 1.96 × SE
 
 The first three comparisons show differences in average delivery time under this analysis. For Ice Cream & Frozen versus Grocery & Staples, the difference exists across all hours but is not clearly distinguishable from zero outside Evening. This suggests Evening is an important part of the category comparison.
 
-# PART C - DASHBOARD SPECIFICATION
+PART C
+# 📈 PART C - DASHBOARD SPECIFICATION
 
-## C1 - Five Worksheets
+C1
+## 📊 C1 - Five Worksheets
 
 1. Overall SLA KPI: KPI card showing 84.26% against the 90% target.
 2. Weekly SLA Compliance: Line chart showing Weeks 1–4.
@@ -211,7 +227,8 @@ The first three comparisons show differences in average delivery time under this
 
 The detailed worksheet shelves, marks, filters and values are documented in `dashboard_spec.md`.
 
-## C2 - Interactivity and Annotations
+C2
+## 🎛️ C2 - Interactivity and Annotations
 
 - City filter: Mumbai and Bengaluru, applied to all five worksheets; default All.
 - Top-N parameter: Integer, default 5, minimum 3, maximum 8, step 1.
@@ -222,7 +239,8 @@ Annotations:
 2. "Week 4 has the lowest weekly compliance at 81.26%."
 3. "Evening is the major time-of-day bottleneck, with 70.26% compliance."
 
-## C3 - Dashboard Layout
+C3
+## 🖥️ C3 - Dashboard Layout
 
 - Canvas: 1200 × 768 pixels.
 - Reporting period: Calendar weeks 44–47.
@@ -234,9 +252,11 @@ Annotations:
 
 Recommended refresh: Daily. Daily reporting is sufficient for this four-week operational review and avoids the additional cost of real-time infrastructure.
 
-# PART D - AI AUDIT AND REPRODUCIBILITY
+PART D
+# 🤖 PART D - AI AUDIT AND REPRODUCIBILITY
 
-## D1 - AI First-Read Prompt
+D1
+## 🤖 D1 - AI First-Read Prompt
 
 **Task:** Inspect `orders_raw.csv` before analysis. Profile the dataset, identify data-quality issues, and calculate three headline delivery metrics.
 
@@ -256,7 +276,8 @@ Recommended refresh: Daily. Daily reporting is sufficient for this four-week ope
 4. Report three headline numbers with calculation code.
 5. List questions that should be clarified with the data owner.
 
-## D2 - Audit of the Supplied AI Draft
+D2
+## 🔎 D2 - Audit of the Supplied AI Draft
 
 Eight errors were identified and documented in `ai/draft_audit.md`:
 
@@ -271,7 +292,8 @@ Eight errors were identified and documented in `ai/draft_audit.md`:
 
 Each error includes a corrected statement, proof and error type.
 
-## D3 - Reproducible Pipeline
+D3
+## ⚙️ D3 - Reproducible Pipeline
 
 The project pipeline is executed in this order:
 
@@ -297,21 +319,25 @@ City results:
 Worst cluster:
 - Bengaluru Whitefield: 74.46%
 
-# PART E - BUSINESS COMMUNICATION AND VALIDATION
+PART E
+# 🚀 PART E - BUSINESS COMMUNICATION AND VALIDATION
 
-## E1 - Decision Memo
+E1
+## 💡 E1 - Decision Memo
 
 The decision memo is provided in `docs/decision_memo.md`.
 
 The key decision is to investigate Evening deliveries, Bengaluru Whitefield and Mumbai Fruits & Vegetables. The overall KPI is 84.26%, below the 90% target. The analysis identifies patterns, but the causes remain unknown.
 
-## E2 - Manager Explainer
+E2
+## 📝 E2 - Manager Explainer
 
 The manager explanation is provided in `docs/manager_explainer.md`.
 
 84.26% compliance means approximately 84 out of every 100 delivered orders meet the 10-minute promise. An average delivery time below 8 minutes does not show how many individual orders meet the SLA. A 95% confidence interval gives a range of plausible values for a group difference; it does not establish the cause of delays.
 
-## E3 - Weekly Trend Analysis
+E3
+## 📈 E3 - Weekly Trend Analysis
 
 | Project Week | Evening Share | Evening Compliance | Other-Hours Compliance |
 |---|---:|---:|---:|
@@ -329,11 +355,13 @@ Both the rising Evening order share and falling Evening compliance contribute to
 
 Supporting results: `docs/e3_weekly_analysis.md` and `outputs/e3_weekly_trend.csv`.
 
-## E4 - AI Use Log
+E4
+## 🤖 E4 - AI Use Log
 
 The AI-use log and validation note are provided in `docs/AI_LOG.md`. AI assisted with planning, coding, debugging and documentation. Calculations and findings were manually checked against project data and SQL outputs.
 
-## E5 - Final Submission Checklist
+E5
+## ✅ E5 - Final Submission Checklist
 
 - [x] README contains task answers in A1–E5 order.
 - [x] Required project files and folders are included.
@@ -358,7 +386,8 @@ The AI-use log and validation note are provided in `docs/AI_LOG.md`. AI assisted
 - `ai/`: Draft audit and audit checklist.
 - `outputs/`: Analysis evidence and results.
 
-## Conclusion
+Conclusion
+## 🏁 Conclusion
 
 Overall SLA compliance is 84.26%, below the 90% target. Evening deliveries, Bengaluru Whitefield and Mumbai Fruits & Vegetables are priority areas for investigation. Weekly results also show a rising Evening share and falling Evening compliance.
 
