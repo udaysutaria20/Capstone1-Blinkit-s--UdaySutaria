@@ -1,0 +1,4 @@
+rank,day_part,orders,late_orders,compliance_pct,excess_late_orders,family,city,cluster,category
+1,Evening,7387,2197,70.2585623392446,1033.9547339672263,Day-part,,,
+2,,2478,633,74.45520581113801,242.8516083350192,Cluster,Bengaluru,Whitefield,
+3,,1968,505,74.33943089430895,195.1484928181266,City-Category,Mumbai,,Fruits & Vegetables
